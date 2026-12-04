@@ -70,7 +70,7 @@ export type Duration = typeof(setmetatable({} :: DurationData, Duration))
 
     @interface TimeParts
     @within Duration
-    @since [UNRELEASED]
+    @since v0.2.0
     @field negative boolean -- Whether the `Duration` is negative
     @field days number -- The whole days
     @field hours number -- The hours (0-23)
@@ -99,7 +99,7 @@ export type TimeParts = {
     the same as `{ days = 1, hours = 12 }`, and they may be fractional or
     negative.
 
-    @deprecated [UNRELEASED] -- Use `Partial<TimeParts>` instead
+    @deprecated v0.2.0 -- Use `Partial<TimeParts>` instead
 
     @interface TimePartsI
     @within Duration
@@ -132,7 +132,7 @@ export type TimePartsI = {
     stored in `negative`. For infinite `Duration`s, `days` is `math.huge` and
     every other part is 0.
 
-    @deprecated [UNRELEASED] -- Use `TimeParts` instead
+    @deprecated v0.2.0 -- Use `TimeParts` instead
 
     @interface TimePartsO
     @within Duration

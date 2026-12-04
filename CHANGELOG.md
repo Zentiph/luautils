@@ -1,6 +1,6 @@
 # Changelog for luautils
 
-## [UNRELEASED]
+## [v0.2.0] - 2026-12-04
 > Note: `Duration:toParts()` now returns `TimeParts`, whose fields are
 > read-only, so code that modifies the returned table no longer type checks.
 

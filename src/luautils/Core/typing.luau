@@ -323,7 +323,7 @@ export type Iterable<Self, C, V...> = {
 
     @type NonNil<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function NonNil(t: type): type
     if t:is("nil") then
@@ -378,7 +378,7 @@ end
 
     @type Partial<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Partial(t: type): type
     local function convert(tbl: type): type
@@ -469,7 +469,7 @@ end
 
     @type DeepPartial<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function DeepPartial(t: type): type
     -- tables already being converted, so recursive types terminate
@@ -589,7 +589,7 @@ end
 
     @type Required<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Required(t: type): type
     local function stripNil(ty: type): type
@@ -710,7 +710,7 @@ end
 
     @type DeepRequired<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function DeepRequired(t: type): type
     local function stripNil(ty: type): type
@@ -856,7 +856,7 @@ end
 
     @type ReadOnly<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function ReadOnly(t: type): type
     local function convert(tbl: type): type
@@ -944,7 +944,7 @@ end
 
     @type DeepReadOnly<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function DeepReadOnly(t: type): type
     local seen: { { from: type, to: type, printed: string } } = {}
@@ -1051,7 +1051,7 @@ end
 
     @type Writable<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Writable(t: type): type
     local function convert(tbl: type): type
@@ -1131,7 +1131,7 @@ end
 
     @type DeepWritable<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function DeepWritable(t: type): type
     -- tables already being converted, so recursive types terminate
@@ -1240,7 +1240,7 @@ end
 
     @type Record<K,V> (k: type, v: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Record(k: type, v: type): type
     local keys = if k:is("union")
@@ -1293,7 +1293,7 @@ end
 
     @type Exclude<T,U> (t: type, u: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Exclude(t: type, u: type): type
     local PRIMITIVES =
@@ -1392,7 +1392,7 @@ end
 
     @type Extract<T,U> (t: type, u: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Extract(t: type, u: type): type
     local PRIMITIVES =
@@ -1489,7 +1489,7 @@ end
 
     @type Pick<T,K> (t: type, k: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Pick(t: type, k: type): type
     local keys = if k:is("union")
@@ -1617,7 +1617,7 @@ end
 
     @type Omit<T,K> (t: type, k: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Omit(t: type, k: type): type
     local keys = if k:is("union")
@@ -1717,7 +1717,7 @@ end
 
     @type Merge<A,B> (a: type, b: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Merge(a: type, b: type): type
     -- copies `from`'s properties into `result`, skipping `skip`'s keys
@@ -1858,7 +1858,7 @@ end
 
     @type Parameter<F,I> (f: type, i: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Parameter(f: type, i: type): type
     assert(
@@ -1949,7 +1949,7 @@ end
 
     @type ReturnType<F> (f: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function ReturnType(f: type): type
     local function returnType(ty: type): type
@@ -2030,7 +2030,7 @@ end
 
     @type OmitSelf<F> (f: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function OmitSelf(f: type): type
     local function omitSelf(ty: type): type
@@ -2086,7 +2086,7 @@ end
 
     @type Uppercase<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Uppercase(t: type): type
     local function convert(ty: type): type
@@ -2127,7 +2127,7 @@ end
 
     @type Lowercase<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Lowercase(t: type): type
     local function convert(ty: type): type
@@ -2169,7 +2169,7 @@ end
 
     @type Capitalize<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Capitalize(t: type): type
     local function convert(ty: type): type
@@ -2214,7 +2214,7 @@ end
 
     @type Uncapitalize<T> (t: type) -> type
     @within typing
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 export type function Uncapitalize(t: type): type
     local function convert(ty: type): type
