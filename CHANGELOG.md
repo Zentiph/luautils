@@ -4,8 +4,8 @@
 > Note: `Duration:toParts()` now returns `TimeParts`, whose fields are
 > read-only, so code that modifies the returned table no longer type checks.
 
-> Note: `Duration`'s `HumanStringOptions` is now read-only, so assigning to
-> a variable with that type no longer type checks.
+> Note: `Duration`'s `HumanStringOptions` is now read-only, so assigning to a
+> variable with that type no longer type checks.
 
 * Features
   * Core
