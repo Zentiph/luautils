@@ -162,7 +162,7 @@ end
     Values.hasMethod(part, "Destroy") -- true
     ```
 
-    @since [UNRELEASED]
+    @since v0.2.0
     @param v any -- The value to check
     @param name string -- The name of the method to check for
     @return boolean -- Whether the value has the method

@@ -112,7 +112,7 @@ local fail = require("./Errors").errorWithScope("Class")
     added by `error()`.
 
     @class Class
-    @since [UNRELEASED]
+    @since v0.2.0
 ]=]
 local Class = {}
 
@@ -417,7 +417,7 @@ end
 --[=[
     @interface Metatable<C>
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
     @field __index C -- The class, which instances look up their methods in
 
     The metatable of an instance of the class `C`, as seen by the type checker.
@@ -429,7 +429,7 @@ export type Metatable<C> = { __index: C }
 --[=[
     @type IsA<C> { [string]: any }
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     The type of an instance of the class `C` or any of its subclasses, viewed as
     an instance of `C`. `C` is the class's type, such as `typeof(Animal)`.
@@ -578,7 +578,7 @@ end
 --[=[
     @function extends
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns the metatable to create a subclass of `base` with:
 
@@ -618,7 +618,7 @@ Class.extends = Untyped.extends :: <B>(base: B) -> { read __index: B }
 --[=[
     @function sealed
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Seals a class, making it immutable and final. The class is set up as
     described in [Class.new], then frozen. The class is modified in place and
@@ -665,7 +665,7 @@ Class.sealed = Untyped.sealed :: <T>(class: T) -> T
 --[=[
     @function isSealed
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns `true` if the class was sealed with [Class.sealed]. Values that are
     not sealed classes, including tables frozen with `table.freeze()`, return
@@ -687,7 +687,7 @@ Class.isSealed = Untyped.isSealed :: (class: any) -> boolean
 --[=[
     @function new
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Creates an instance of `class`.
 
@@ -752,7 +752,7 @@ Class.new = Untyped.new :: (<C>(class: C) -> setmetatable<{}, Metatable<C>>) & (
 --[=[
     @function merge
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns a new table with every field of `base`, then every field of
     `fields`, so `fields` wins where both have a key. Neither table is changed.
@@ -794,7 +794,7 @@ Class.merge = Untyped.merge :: <A, B>(base: A, fields: B) -> A & B
 --[=[
     @function isA
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns `true` if `value` is an instance of `class` or one of its
     subclasses.
@@ -853,7 +853,7 @@ Class.isA = Untyped.isA :: (value: any, class: any) -> boolean
 --[=[
     @function isSubclassOf
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns `true` if `class` extends `base`, directly or through other classes.
     A class is not a subclass of itself.
@@ -888,7 +888,7 @@ Class.isSubclassOf = Untyped.isSubclassOf :: (class: any, base: any) -> boolean
 --[=[
     @function parentOf
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns the class that `class` directly extends: the `__index` of its
     metatable. Returns `nil` for classes that extend nothing, and for values
@@ -912,7 +912,7 @@ Class.parentOf = Untyped.parentOf :: (class: any) -> any
 --[=[
     @function classOf
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns the class of an instance: its metatable. Returns `nil` for values
     that are not tables, and for tables with no metatable.
@@ -935,7 +935,7 @@ Class.classOf = Untyped.classOf :: (value: any) -> any
 --[=[
     @function cast
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns `value` typed as an instance of `class`, after checking at runtime
     that it is an instance of `class` or one of its subclasses with [Class.isA].
@@ -970,7 +970,7 @@ Class.cast = Untyped.cast :: <C>(value: any, class: C) -> IsA<C>
 --[=[
     @function tryCast
     @within Class
-    @since [UNRELEASED]
+    @since v0.2.0
 
     Returns `value` typed as an instance of `class` if it is an instance of
     `class` or one of its subclasses, or `nil` if it is not. This is [Class.isA]
